@@ -95,9 +95,11 @@ async def load_data(input_size: int) -> pd.DataFrame:
         return pd.DataFrame(columns=["unique_id", "ds", "y"])
 
     return await asyncio.to_thread(
-        lambda: pd.DataFrame(rows, columns=["sensor_id", "value", "timestamp"])
-        .rename(columns={"sensor_id": "unique_id", "value": "y", "timestamp": "ds"})
-        .sort_values(by=["unique_id", "ds"])
+        lambda: (
+            pd.DataFrame(rows, columns=["sensor_id", "value", "timestamp"])
+            .rename(columns={"sensor_id": "unique_id", "value": "y", "timestamp": "ds"})
+            .sort_values(by=["unique_id", "ds"])
+        )
     )
 
 
