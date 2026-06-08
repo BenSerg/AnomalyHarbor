@@ -1,0 +1,20 @@
+FROM python:3.12-slim AS builder
+
+COPY requirements.in .
+
+RUN pip install --user -r requirements.in --no-cache-dir --timeout 300
+
+FROM python:3.12-slim
+RUN useradd --create-home --shell /bin/bash appuser
+COPY --from=builder /root/.local /home/appuser/.local
+COPY --chown=appuser:appuser ingestion/ /home/appuser/ingestion/
+
+USER appuser
+WORKDIR /home/appuser/
+ENV PYTHONPATH=/home/appuser
+ENV PATH=/home/appuser/.local/bin:$PATH
+ENV PYTHONUNBUFFERED=1
+
+VOLUME /home/appuser/models
+
+CMD ["python", "ingestion/ml/trainer.py"]

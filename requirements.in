@@ -1,0 +1,20 @@
+# Основные зависимости
+fastapi
+uvicorn[standard]
+aio-pika
+sqlalchemy
+asyncpg
+pydantic-settings
+alembic
+tenacity
+numpy
+requests
+prometheus-fastapi-instrumentator
+prometheus-client
+pandas
+psycopg2-binary
+scikit-learn
+
+torch==2.4.0
+pytorch_lightning==2.1.0
+neuralforecast==1.7.0

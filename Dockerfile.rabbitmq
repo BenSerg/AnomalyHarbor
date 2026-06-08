@@ -1,0 +1,5 @@
+FROM rabbitmq:3-management
+
+RUN echo "[rabbitmq_management, rabbitmq_prometheus]." > /etc/rabbitmq/enabled_plugins
+
+RUN chmod 644 /etc/rabbitmq/enabled_plugins
